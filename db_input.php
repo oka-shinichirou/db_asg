@@ -8,7 +8,7 @@
 <body>
 
 <form action="db_create.php" method="POST">
-<fieldset>
+ <fieldset>
 
     <legend>顧客情報</legend>
     <a href="db_read.php">一覧画面</a>
@@ -29,11 +29,7 @@
         <button>送信</button>
     </div>
 
-
-
-
-
-</fieldset>
+ </fieldset>
 </form>
     
 </body>

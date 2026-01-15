@@ -20,16 +20,10 @@ $pic = $_POST['pic'];
 
 // DB接続
 // 各種項目設定
-// DB接続情報はconfig.phpから読む
-require_once('config.php');
 
 // DB接続
-try {
-  $pdo = new PDO($dbn, $user, $pwd);
-} catch (PDOException $e) {
-  echo json_encode(["db error" => "{$e->getMessage()}"]);
-  exit();
-}
+include('config.php');
+$pdo = connect_to_db();
 
 // DB接続確認
 // echo 'ok';

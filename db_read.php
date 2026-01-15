@@ -1,15 +1,9 @@
 <?php
 // DB接続
 // 各種項目設定
-require_once('config.php');
-
 // DB接続
-try {
-  $pdo = new PDO($dbn, $user, $pwd);
-} catch (PDOException $e) {
-  echo json_encode(["db error" => "{$e->getMessage()}"]);
-  exit();
-}
+include('config.php');
+$pdo = connect_to_db();
 
 // DB接続確認
 
@@ -36,7 +30,19 @@ $result = $stmt->fetchALL(PDO::FETCH_ASSOC);
 $view ="";
 
 foreach($result as $record){
-    $view .= "<tr><td>{$record['company']}</td><td>{$record['name']}</td><td>{$record['since']}</td><td>{$record['pic']}</td></tr>";
+    $view .= "
+    <tr>
+     <td>{$record['company']}</td>
+     <td>{$record['name']}</td>
+     <td>{$record['since']}</td>
+     <td>{$record['pic']}</td>
+     <td>
+        <a href='db_edit.php?id={$record["id"]}'>更新</a>
+      </td>
+      <td>
+        <a href='db_delete.php?id={$record["id"]}'>削除</a>
+      </td>
+    </tr>";
 }
 
 
